@@ -23,8 +23,6 @@ public abstract class Jogador {
     }
 
 
-
-
     public boolean estaVivo() {
         return vida > 0;
     }
@@ -37,6 +35,10 @@ public abstract class Jogador {
                 vida = 0;
             }
         }
+    }
+    //recebe info de ql feitico foi usado
+    public void receberDano(Feitico feitico, int dano) {
+        receberDano(dano);
     }
 
     public void recuperarVida(int quantidade) {
@@ -51,13 +53,15 @@ public abstract class Jogador {
 
     public abstract void apresentarPersonagem();
 
-    }
+
     protected ArrayList<Feitico> getInventarioFeiticos() {
-    return feiticos;
+        return feiticos;
     }
 
     protected ArrayList<Pocao> getInventarioPocoes() {
-    return pocoes;
-        }
+        return pocoes;
+    }
+}
+
 
 

@@ -32,4 +32,7 @@ public class Feitico {
             quantidadeUsos--;
         }
     }
+    public boolean temUsosDisponiveis() {
+        return quantidadeUsos > 0;
+    }
 }

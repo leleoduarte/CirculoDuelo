@@ -26,4 +26,8 @@ public class Pocao {
             quantidadeUsos--;
         }
     }
+    public boolean temUsosDisponiveis() {
+        return quantidadeUsos > 0;
+    }
+}
 }
