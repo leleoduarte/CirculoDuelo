@@ -6,7 +6,6 @@ import java.util.Scanner;
 public class CDuelos {
 
     private Scanner teclado = new Scanner(System.in);
-    private boolean jogadoresSelecionados;
     private Jogador jogador1;
     private Jogador jogador2;
     private Map<Integer, Jogador> personagens = new HashMap<>();
@@ -21,15 +20,8 @@ public class CDuelos {
 
                 switch (opc) {
                     case 1:
-
-                        if(jogadoresSelecionados == true){
-                            System.out.println("Iniciando duelo...");
-
-                        }
-                        else{
-                            System.out.println("\nOs dois jogadores precisam ser selecionados primeiro!");
-                            System.out.println("Prepare os participantes antes de iniciar.");
-                        }
+                        selecionarJogadores();
+                            System.out.println("\nIniciando duelo...");
                         break;
 
                     case 2:
