@@ -1,5 +1,3 @@
-import java.util.ArrayList;
-
 public interface Jogo {
     void iniciarJogo();
 
