@@ -6,7 +6,7 @@ import java.util.Scanner;
 public class CDuelos {
 
     private Scanner teclado = new Scanner(System.in);
-    private boolean jogadoresSelecionados = false;
+    private boolean jogadoresSelecionados;
     private Jogador jogador1;
     private Jogador jogador2;
     private Map<Integer, Jogador> personagens = new HashMap<>();
@@ -108,6 +108,27 @@ public class CDuelos {
         } while (!personagens.containsKey(opc));
 
         return personagens.get(opc);
+    }
+
+
+    private void selecionarJogadores() {
+        jogadoresSelecionados = false;
+        cadastrarPersonagem();
+
+        System.out.println("\nJOGADOR 1");
+        jogador1 = escolherPersonagem();
+
+        do {
+            System.out.println("\nJOGADOR 2");
+            jogador2 = escolherPersonagem();
+
+        } while (!selecaoValida(jogador1, jogador2));
+
+        jogadoresSelecionados = true;
+
+        System.out.println("\nJogadores selecionados com sucesso!");
+        System.out.println("Jogador 1: " + jogador1.getNome());
+        System.out.println("Jogador 2: " + jogador2.getNome());
     }
 
     private void exibirDuelistas(){
