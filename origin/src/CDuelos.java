@@ -104,7 +104,6 @@ public class CDuelos {
 
 
     private void selecionarJogadores() {
-        jogadoresSelecionados = false;
         cadastrarPersonagem();
 
         System.out.println("\nJOGADOR 1");
@@ -116,18 +115,36 @@ public class CDuelos {
 
         } while (!selecaoValida(jogador1, jogador2));
 
-        jogadoresSelecionados = true;
-
         System.out.println("\nJogadores selecionados com sucesso!");
         System.out.println("Jogador 1: " + jogador1.getNome());
         System.out.println("Jogador 2: " + jogador2.getNome());
     }
 
     private void exibirDuelistas(){
-        System.out.println("\nAqui serão apresentados os personagens de duelo...");
+        cadastrarPersonagem();
+        System.out.println("\n========== DUELISTAS ==========");
+
+        for(Jogador personagem : personagens.values()) //valores de Map personagens..
+        {
+            personagem.apresentarPersonagem(); //polimorfismo da classe de tal personagem
+            System.out.println("-------------------------------");
+        }
     }
 
     private void exibirRegras(){
-        System.out.println("\nLista de regras...");
+        System.out.println("\n========== REGRAS DO DUELO ==========");
+
+        System.out.println("1 - O duelo acontece entre dois jogadores.");
+        System.out.println("2 - Cada jogador inicia com 100 pontos de vida.");
+        System.out.println("3 - Os personagens devem ser diferentes.");
+        System.out.println("4 - Os personagens devem pertencer a lados opostos.");
+        System.out.println("5 - Os jogadores alternam seus turnos.");
+        System.out.println("6 - Os feiticos possuem quantidade limitada de usos.");
+        System.out.println("7 - As pocoes possuem quantidade limitada de usos.");
+        System.out.println("8 - Os ataques dependem da precisao.");
+        System.out.println("9 - Cada personagem possui caracteristicas especiais.");
+        System.out.println("10 - Vence o jogador que permanecer com vida.");
+
+        System.out.println("=====================================");
     }
 }
