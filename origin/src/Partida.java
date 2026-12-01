@@ -23,15 +23,16 @@ public class Partida implements Jogo {
             if (!jogoAcabou()) {
                 alternarTurno();
             }
+        }
     }
 
     @Override
     public void jogarTurno(Jogador jogador) {
-        if (jogadorAtual == jogador1) {
-            jogadorAtual = jogador2;
-        } else {
-            jogadorAtual = jogador1;
-        }
+        Jogador adv = identificarAdversario(jogador);
+        exibirStatus();
+
+        System.out.println("\nVez de: " + jogador.getNome());
+        System.out.println("Adversário: " + adv.getNome());
     }
 
     @Override
@@ -39,4 +40,15 @@ public class Partida implements Jogo {
         return !jogador1.estaVivo() || !jogador2.estaVivo();
     }
 
+    private Jogador identificarAdversario(Jogador jogador) {
+        if (jogador == jogador1) return jogador2;
+        else return jogador1;
+    }
+
+    private void exibirStatus(){
+        System.out.println("\n========== STATUS ==========");
+        System.out.println(jogador1.getNome() + " | HP: " + jogador1.getVida());
+        System.out.println(jogador2.getNome() + " | HP: " + jogador2.getVida());
+        System.out.println("============================");
+    }
 }
