@@ -64,21 +64,26 @@ public class CDuelos {
         System.out.println("========================================");
     }
 
+    private boolean selecaoValida(Jogador jogador1, Jogador jogador2) {
+
+        if (jogador1.getClass() == jogador2.getClass()) {
+            System.out.println("Os personagens devem ser diferentes!");
+            return false;
+        }
+
+        if ((jogador1 instanceof BruxoDoBem && jogador2 instanceof BruxoDoBem) || (jogador1 instanceof BruxoDoMal && jogador2 instanceof BruxoDoMal)) {
+            System.out.println("Os jogadores devem escolher lados opostos!");
+            return false;
+        }
+
+        return true;
+    }
+
     private void exibirDuelistas(){
         System.out.println("\nAqui serão apresentados os personagens de duelo...");
     }
 
     private void exibirRegras(){
         System.out.println("\nLista de regras...");
-    }
-
-    @Override
-    public void jogarTurno(Jogador jogador){
-        //Jogador da vez executa alguma ação...
-    }
-
-    @Override
-    public boolean jogoAcabou(){
-        //Verificar condição de jogo...
     }
 }
