@@ -14,13 +14,29 @@ public class Partida implements Jogo {
     }
 
     @Override
-    public void iniciarJogo() {}
+    public void iniciarJogo() {
+        System.out.println("\n========== DUELO INICIADO ==========");
+
+        while (!jogoAcabou()) {
+            jogarTurno(jogadorAtual);
+
+            if (!jogoAcabou()) {
+                alternarTurno();
+            }
+    }
 
     @Override
-    public void jogarTurno(Jogador jogador) {}
+    public void jogarTurno(Jogador jogador) {
+        if (jogadorAtual == jogador1) {
+            jogadorAtual = jogador2;
+        } else {
+            jogadorAtual = jogador1;
+        }
+    }
 
     @Override
-    public boolean jogoAcabou(){return false;}
-
+    public boolean jogoAcabou(){
+        return !jogador1.estaVivo() || !jogador2.estaVivo();
+    }
 
 }
