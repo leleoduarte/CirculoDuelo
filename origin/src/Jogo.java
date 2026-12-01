@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 
 public interface Jogo {
-    ArrayList<Jogador> iniciarJogo();
+    void iniciarJogo();
 
     void jogarTurno(Jogador jogador);
 
