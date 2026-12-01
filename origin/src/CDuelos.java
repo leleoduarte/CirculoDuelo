@@ -1,3 +1,5 @@
+import java.util.HashMap;
+import java.util.Map;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -7,10 +9,10 @@ public class CDuelos {
     private boolean jogadoresSelecionados = false;
     private Jogador jogador1;
     private Jogador jogador2;
+    private Map<Integer, Jogador> personagens = new HashMap<>();
     
     public void iniciarJogo(){
         int opc;
-
         do {
             exibirMenu();
             try {
@@ -19,6 +21,7 @@ public class CDuelos {
 
                 switch (opc) {
                     case 1:
+
                         if(jogadoresSelecionados == true){
                             System.out.println("Iniciando duelo...");
 
@@ -77,6 +80,34 @@ public class CDuelos {
         }
 
         return true;
+    }
+
+    private void cadastrarPersonagem(){
+        personagens.put(1, new HarryPotter());
+        personagens.put(2, new Bellatrix());
+        personagens.put(3, new LordVoldemort());
+        personagens.put(4, new AlvoDumbledore());
+    }
+
+    private Jogador escolherPersonagem() {
+        int opc;
+
+        do {
+            System.out.println("\nEscolha seu personagem:");
+            System.out.println("1 - Harry Potter");
+            System.out.println("2 - Bellatrix");
+            System.out.println("3 - Lord Voldemort");
+            System.out.println("4 - Alvo Dumbledore");
+
+            opc = teclado.nextInt();
+
+            if (!personagens.containsKey(opc)) {
+                System.out.println("Personagem inválido!");
+            }
+
+        } while (!personagens.containsKey(opc));
+
+        return personagens.get(opc);
     }
 
     private void exibirDuelistas(){
