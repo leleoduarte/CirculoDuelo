@@ -2,16 +2,24 @@ import java.util.ArrayList;
 public abstract class Jogador {
     private String nome;
     private int vida;
+    private boolean precisaoGarantida = false;
 
     private ArrayList<Feitico> feiticos;
     private ArrayList<Pocao> pocoes;//tem q criar essas duas classes ainda gg
-
 
     protected Jogador(String nome) {
         this.nome = nome;
         this.vida = 100;
         this.feiticos = new ArrayList<>();
         this.pocoes = new ArrayList<>();
+    }
+
+    public boolean isPrecisaoGarantida() { //DESCOBRI AGR QUE "is" É MAIS USADO PARA BOOLEAN, FIZ ALT + INSERT NO TECLADO, E ELE ME DEU ASSIM, MANEIRO!
+        return precisaoGarantida;
+    }
+
+    public void setPrecisaoGarantida(boolean precisaoGarantida) {
+        this.precisaoGarantida = precisaoGarantida;
     }
 
     public String getNome() {
@@ -36,7 +44,9 @@ public abstract class Jogador {
             }
         }
     }
-    //recebe info de ql feitico foi usado
+
+    //recebe info de ql feitico foi usado, sobrecarga de metodos
+
     public void receberDano(Feitico feitico, int dano) {
         receberDano(dano);
     }
