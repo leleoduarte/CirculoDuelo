@@ -25,6 +25,7 @@ public class Partida implements Jogo {
                 alternarTurno();
             }
         }
+        exibirResultado();
     }
 
     @Override
@@ -74,6 +75,13 @@ public class Partida implements Jogo {
     @Override
     public boolean jogoAcabou(){
         return !jogador1.estaVivo() || !jogador2.estaVivo();
+    }
+
+    private void alternarTurno(){
+        if(jogadorAtual == jogador1){
+            jogadorAtual = jogador2;
+        }
+        else jogadorAtual = jogador1;
     }
 
     private Jogador identificarAdversario(Jogador jogador) {
@@ -143,6 +151,14 @@ public class Partida implements Jogo {
         if(verificarPrecisao(jogador)){
             //agora o proprio objeto determinara o valor do dano, se for a bellatrix, fica normal
             int dano = jogador.calcularDano(feitico.getDano());
+            if(adversario instanceof AlvoDumbledore){
+                AlvoDumbledore alvo = (AlvoDumbledore)adversario;
+                if(alvo.isDefesaAtivada()){
+                    dano = alvo.poderAlvo(dano, true);
+                    System.out.println("Defesa de Alvo Dumbledore aplicada!"); //defesa sera aplicada na proxima interação bem sucedida.
+                }
+            }
+
             adversario.receberDano(feitico, dano); //recebendo dano por meio de feitiço
             System.out.println("O feitiço acertou!");
         }
@@ -208,16 +224,47 @@ public class Partida implements Jogo {
     }
 
     private boolean utilizarHabilidadeEspecial(Jogador jogador, Jogador adversario) {
-        if(!jogador.possuiHabAtiva()){
+        if (!jogador.possuiHabAtiva()) {
             System.out.println("Este jogador não possui habilidade ativa!");
             return false;
         }
-        if(!jogador.habilidadeDisponivel()){
+        if (!jogador.habilidadeDisponivel()) {
             System.out.println("Habilidade já utilizada!");
             return false;
         }
 
-        System.out.println("Habilidade especial selecionada!");
+        if (jogador instanceof AlvoDumbledore) {
+            AlvoDumbledore alvo = (AlvoDumbledore) jogador;
+
+            if (alvo.ativarDefesa()) {
+                System.out.println("Defesa especial ativada");
+                return true;
+            }
+        }
+
+        if(jogador instanceof LordVoldemort){
+            LordVoldemort lord = (LordVoldemort) jogador;
+            if(!lord.podeUtilizarHabilidade(adversario)){
+                System.out.println("Não é possivel utilizar habilidade!");
+                return false;
+            }
+            boolean sucesso = lord.avadaKedavra(true,adversario);
+
+            if(sucesso) System.out.println("Habilidade especial bem-sucedida!");
+            else System.out.println("A habilidade especial falhou!");
+            return true; //sera true de qualquer jeito, pois ja usou a habilidade
+        }
         return false;
     }
+
+    private void exibirResultado(){
+        System.out.println("\n========== FIM DO DUELO ==========");
+        if(jogador1.estaVivo() && !jogador2.estaVivo()) System.out.println("Vencedor: " + jogador1.getNome());
+        else if(!jogador1.estaVivo() && jogador2.estaVivo()) System.out.println("Vencedor: " + jogador2.getNome());
+        else System.out.println("O duelo terminou empatado!");
+
+        exibirStatus();
+        System.out.println("=================================");
+    }
+
 }

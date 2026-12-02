@@ -10,7 +10,7 @@ public class CDuelos {
     private Jogador jogador2;
     private Map<Integer, Jogador> personagens = new HashMap<>();
     
-    public void iniciarJogo(){
+    public void iniciarJogo() {
         int opc;
         do {
             exibirMenu();
@@ -21,8 +21,10 @@ public class CDuelos {
                 switch (opc) {
                     case 1:
                         selecionarJogadores();
-                            System.out.println("\nIniciando duelo...");
-                        break;
+
+                        Partida partida = new Partida(jogador1, jogador2, teclado);
+                        partida.iniciarJogo();
+
 
                     case 2:
                         exibirDuelistas();

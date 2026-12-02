@@ -32,4 +32,11 @@ public class LordVoldemort extends BruxoDoMal {
     public boolean habilidadeDisponivel(){
         return !habilidadeUtilizada;
     }
+
+    //validando a habilidade na propria classe
+    public boolean podeUtilizarHabilidade(Jogador adversario) {
+        return habilidadeDisponivel() && adversario.getVida() <= 15;
+    }
+
+
 }
