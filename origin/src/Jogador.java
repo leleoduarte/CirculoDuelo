@@ -71,6 +71,19 @@ public abstract class Jogador {
     protected ArrayList<Pocao> getInventarioPocoes() {
         return pocoes;
     }
+
+    public int calcularDano(int dano){
+        return dano;
+    }
+
+    public boolean possuiHabAtiva(){
+        return false;
+    }
+
+    //comportamento padrão dos personagens
+    public boolean habilidadeDisponivel(){
+        return false;
+    }
 }
 
 

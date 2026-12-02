@@ -35,7 +35,7 @@ public class Partida implements Jogo {
 
         System.out.println("\nVez de: " + jogador.getNome());
         do{
-            exibirMenuTurno();
+            exibirMenuTurno(jogador);
             try{
                 int opc = teclado.nextInt();
 
@@ -57,8 +57,7 @@ public class Partida implements Jogo {
                         }
                         break;
                     case 3:
-                        System.out.println("Habilidade selecionada.");
-                        jogou = true;
+                        jogou = utilizarHabilidadeEspecial(jogador, adv);
                         break;
                     default:
                         System.out.println("Opção inválida!");
@@ -89,11 +88,18 @@ public class Partida implements Jogo {
         System.out.println("============================");
     }
 
-    private void exibirMenuTurno() {
+    private void exibirMenuTurno(Jogador jogador) {
         System.out.println("\n========== AÇÕES ==========");
         System.out.println("1 - Utilizar feitiço");
         System.out.println("2 - Utilizar poção");
-        System.out.println("3 - Utilizar habilidade especial");
+        if(jogador.possuiHabAtiva()){
+            if(jogador.habilidadeDisponivel()){
+            System.out.println("3 - Utilizar habilidade especial");
+            }
+            else {
+                System.out.println("3 - Habilidade especial indisponível");
+            }
+        }
         System.out.println("===========================");
         System.out.print("Escolha uma ação: ");
     }
@@ -135,7 +141,9 @@ public class Partida implements Jogo {
 
         System.out.println(jogador.getNome() + "utilizou " +  feitico.getNome());
         if(verificarPrecisao(jogador)){
-            adversario.receberDano(feitico, feitico.getDano()); //recebendo dano por meio de feitiço
+            //agora o proprio objeto determinara o valor do dano, se for a bellatrix, fica normal
+            int dano = jogador.calcularDano(feitico.getDano());
+            adversario.receberDano(feitico, dano); //recebendo dano por meio de feitiço
             System.out.println("O feitiço acertou!");
         }
         else System.out.println("O feitiço errou!");
@@ -197,5 +205,19 @@ public class Partida implements Jogo {
             System.out.println("O próximo feitiço terá precisão garantida!");
         }
         System.out.println("Usos restantes: " + pocao.getQuantidadeUsos());
+    }
+
+    private boolean utilizarHabilidadeEspecial(Jogador jogador, Jogador adversario) {
+        if(!jogador.possuiHabAtiva()){
+            System.out.println("Este jogador não possui habilidade ativa!");
+            return false;
+        }
+        if(!jogador.habilidadeDisponivel()){
+            System.out.println("Habilidade já utilizada!");
+            return false;
+        }
+
+        System.out.println("Habilidade especial selecionada!");
+        return false;
     }
 }

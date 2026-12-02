@@ -20,4 +20,14 @@ public class AlvoDumbledore extends BruxoDoBem {
 
         return dano;
     }
+
+    @Override
+    public boolean possuiHabAtiva(){
+        return true;
+    }
+
+    @Override
+    public boolean habilidadeDisponivel(){
+        return !habilidadeUtilizada;
+    }
 }

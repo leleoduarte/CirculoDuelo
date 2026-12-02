@@ -9,7 +9,8 @@ public class Bellatrix extends BruxoDoMal {
         System.out.println("Bellatrix Lestrange, a bruxa mais perigosa do mundo!");
     }
 
-    public int poderBellatrix(int dano) {
+    @Override
+    public int calcularDano(int dano) {
         return dano + 3;
     }
 }

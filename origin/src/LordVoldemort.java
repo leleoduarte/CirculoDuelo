@@ -14,9 +14,6 @@ public class LordVoldemort extends BruxoDoMal {
         if (!ativar || habilidadeUtilizada || adversario.getVida() > 15) {
             return false;
         }
-
-
-
         habilidadeUtilizada = true;
         int numeroAleatorio = Jogo.criarNumeroAleatorio();
         if (numeroAleatorio >= 21) {
@@ -24,5 +21,15 @@ public class LordVoldemort extends BruxoDoMal {
             return true;
         }
         return false;
+    }
+
+    @Override
+    public boolean possuiHabAtiva(){
+        return true;
+    }
+
+    @Override
+    public boolean habilidadeDisponivel(){
+        return !habilidadeUtilizada;
     }
 }
