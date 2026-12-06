@@ -169,7 +169,10 @@ public class Partida implements Jogo {
             System.out.println("O feitiço acertou!");
         }
         else System.out.println("O feitiço errou!");
-        System.out.println("Usos restantes: " + feitico.getQuantidadeUsos());
+        if(feitico.getQuantidadeUsos() == -1){
+            System.out.println("Usos restantes: Ilimitado");
+        }
+        else System.out.println("Usos restantes: " + feitico.getQuantidadeUsos());
     }
 
     private boolean verificarPrecisao(Jogador jogador){
