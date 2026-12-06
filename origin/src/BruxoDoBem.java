@@ -12,7 +12,7 @@ public abstract class BruxoDoBem extends Jogador{
         );
 
         getInventarioFeiticos().add(
-                new Feitico("Expecto Patrono", 10, 2, false)
+                new Feitico("Expecto Patrono", 10, -1, false)
         );
 
         getInventarioPocoes().add(

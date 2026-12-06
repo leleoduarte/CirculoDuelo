@@ -113,10 +113,15 @@ public class Partida implements Jogo {
     }
 
     private void exibirFeitico(Jogador jogador) {
+        String usos;
         System.out.println("\n========== FEITIÇOS ==========");
         for(int i = 0; i < jogador.getInventarioFeiticos().size(); i++){
             Feitico feitico = jogador.getInventarioFeiticos().get(i);
-            System.out.println((i + 1) + " - " + feitico.getNome() + " | Dano: " + feitico.getDano() + " | Usos: " + feitico.getQuantidadeUsos());
+            if(feitico.getQuantidadeUsos() == -1){
+                usos = "Ilimitado";
+            }
+            else usos = String.valueOf(feitico.getQuantidadeUsos());
+            System.out.println((i + 1) + " - " + feitico.getNome() + " | Dano: " + feitico.getDano() + " | Usos: " + usos);
         }
         System.out.println("0 - Voltar");
     }
@@ -148,7 +153,7 @@ public class Partida implements Jogo {
     private void utilizarFeitico(Jogador jogador, Feitico feitico, Jogador adversario) {
         feitico.consumirUso();
 
-        System.out.println(jogador.getNome() + "utilizou " +  feitico.getNome());
+        System.out.println(jogador.getNome() + " utilizou " +  feitico.getNome());
         if(verificarPrecisao(jogador)){
             //agora o proprio objeto determinara o valor do dano, se for a bellatrix, fica normal
             int dano = jogador.calcularDano(feitico.getDano());

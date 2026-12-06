@@ -12,7 +12,7 @@ public abstract class BruxoDoMal extends Jogador {
         );
 
         getInventarioFeiticos().add(
-                new Feitico("Confringo", 20, 3, false)
+                new Feitico("Confringo", 10, -1, false)
         );
 
         getInventarioPocoes().add(
