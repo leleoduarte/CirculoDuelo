@@ -24,7 +24,7 @@ public class CDuelos {
 
                         Partida partida = new Partida(jogador1, jogador2, teclado);
                         partida.iniciarJogo();
-
+                        break;
 
                     case 2:
                         exibirDuelistas();

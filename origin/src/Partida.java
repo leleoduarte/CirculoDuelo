@@ -123,6 +123,7 @@ public class Partida implements Jogo {
 
     private Feitico escolherFeitico(Jogador jogador) {
         do{
+            exibirFeitico(jogador);
             System.out.println("Escolha um feitiço: ");
             int opc =  teclado.nextInt();
 
@@ -188,6 +189,7 @@ public class Partida implements Jogo {
 
     private Pocao escolherPocao(Jogador jogador) {
         do {
+            exibirPocoes(jogador);
             System.out.println("Escolha um pocao: ");
             int opc = teclado.nextInt();
             if (opc == 0) return null;

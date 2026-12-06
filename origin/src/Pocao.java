@@ -30,4 +30,3 @@ public class Pocao {
         return quantidadeUsos > 0;
     }
 }
-}
